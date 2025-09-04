@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pathways to Healing - Mental Health & Crisis Intervention</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --color-primary: #482e93;
+            --color-secondary: #02b4be;
+            --color-accent: #ffffff;
+        }
+
+        .bg-primary { background-color: var(--color-primary); }
+        .text-primary { color: var(--color-primary); }
+        .border-primary { border-color: var(--color-primary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .text-secondary { color: var(--color-secondary); }
+        .border-secondary { border-color: var(--color-secondary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .text-accent { color: var(--color-accent); }
+        
+        .abstract-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e7eb' fill-opacity='0.2'%3E%3Cpath d='M30 0L0 30L30 60L60 30z'/%3E%3Cpath d='M15 0L0 15L15 30L30 15z'/%3E%3Cpath d='M45 0L30 15L45 30L60 15z'/%3E%3Cpath d='M15 30L0 45L15 60L30 45z'/%3E%3Cpath d='M45 30L30 45L45 60L60 45z'/%3E%3C/g%3E%3C/svg%3E");
+            background-size: 120px 120px;
+        }
+        
+        .curved-divider-bottom {
+            position: relative;
+            height: 100px;
+            background: var(--color-primary);
+        }
+        .curved-divider-bottom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--color-accent);
+            border-radius: 0 0 50% 50% / 0 0 100% 100%;
+            transform: translateY(50%);
+            z-index: 10;
+        }
+
+        .curved-divider-top {
+            position: relative;
+            height: 100px;
+            background: var(--color-accent);
+        }
+        .curved-divider-top::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--color-primary);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .parallax-hero {
+            background-image: url('https://placehold.co/1920x1080/482e93/02b4be?text=Your+Journey+to+Wellness');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .carousel-container {
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+        
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+        
+        .carousel-item {
+            flex: 0 0 100%;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-accent">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-accent bg-opacity-95 backdrop-blur-sm shadow-sm">
+        <nav class="container mx-auto px-6 md:px-12 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2 text-primary">
+                <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-secondary" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                    <path d="M12 16.5c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                    <path d="M16 12l-1.42-1.42"/>
+                    <path d="M8 12l1.42 1.42"/>
+                    <path d="M12 8l1.42 1.42"/>
+                    <path d="M12 16l-1.42-1.42"/>
+                    <path d="M16 12l-1.42 1.42"/>
+                </svg> -->
+                <!-- Logo -->
+                <!-- <span class="text-2xl font-bold">Pathways</span> -->
+                <a href="index.html"><img style="width:60px; height: 60px;" src="image/logo.jpg" alt="Awesome Logo" title=""></a>
+            </div>
+            
+            <ul id="main-nav" class="hidden md:flex md:space-x-6 text-sm font-medium">
+                <li><a href="#home" class="text-primary hover:text-secondary transition-colors duration-300">Home</a></li>
+                <li><a href="#about" class="text-gray-800 hover:text-secondary transition-colors duration-300">About</a></li>
+                <li><a href="#groups" class="text-gray-800 hover:text-secondary transition-colors duration-300">Support Groups</a></li>
+                <li><a href="#register" class="text-gray-800 hover:text-secondary transition-colors duration-300">Register / Join</a></li>
+                <li><a href="#donate" class="text-gray-800 hover:text-secondary transition-colors duration-300">Donate</a></li>
+                <li><a href="#events" class="text-gray-800 hover:text-secondary transition-colors duration-300">Events</a></li>
+                <li><a href="#resources" class="text-gray-800 hover:text-secondary transition-colors duration-300">Tools & Resources</a></li>
+                <li><a href="#blog" class="text-gray-800 hover:text-secondary transition-colors duration-300">News Blog</a></li>
+                <li><a href="#endorsements" class="text-gray-800 hover:text-secondary transition-colors duration-300">Endorsements</a></li>
+                <li><a href="#gallery" class="text-gray-800 hover:text-secondary transition-colors duration-300">Gallery</a></li>
+                <li><a href="#contact" class="text-gray-800 hover:text-secondary transition-colors duration-300">Contact</a></li>
+            </ul>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden bg-accent bg-opacity-95 backdrop-blur-sm p-4 shadow-md">
+            <ul class="flex flex-col space-y-4 text-center">
+                <li><a href="#home" class="text-primary hover:text-secondary">Home</a></li>
+                <li><a href="#about" class="text-primary hover:text-secondary">About</a></li>
+                <li><a href="#groups" class="text-primary hover:text-secondary">Support Groups</a></li>
+                <li><a href="#register" class="text-primary hover:text-secondary">Register / Join</a></li>
+                <li><a href="#donate" class="text-primary hover:text-secondary">Donate</a></li>
+                <li><a href="#events" class="text-primary hover:text-secondary">Events</a></li>
+                <li><a href="#resources" class="text-primary hover:text-secondary">Tools & Resources</a></li>
+                <li><a href="#blog" class="text-primary hover:text-secondary">News Blog</a></li>
+                <li><a href="#endorsements" class="text-primary hover:text-secondary">Endorsements</a></li>
+                <li><a href="#gallery" class="text-primary hover:text-secondary">Gallery</a></li>
+                <li><a href="#contact" class="text-primary hover:text-secondary">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main class="mt-20">
+
+        <!-- Hero Section -->
+        <section id="home" class="relative parallax-hero h-screen flex items-center justify-center text-center text-white">
+            <div class="bg-primary bg-opacity-60 absolute inset-0">
+                <a href="index.html"><img src="image/hero1.jpg" alt="Awesome Hero" title=""></a>
+            </div>
+            <div class="relative z-10 px-6">
+                <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4 drop-shadow-md">
+                    Your Journey to Wellness Starts Here
+                </h1>
+                <p class="text-lg md:text-xl font-light max-w-3xl mx-auto drop-shadow-md">
+                    Empowering you with personalized care and compassionate support to navigate life's challenges and build a brighter future.
+                </p>
+            </div>
+        </section>
+
+        <!-- Mission & Members Section -->
+        <section class="relative bg-accent pt-24 pb-24 z-20 overflow-hidden">
+            <div class="container mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-12">
+                <!-- Mission Section (50%) -->
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <h2 class="text-3xl md:text-4xl font-bold text-primary mb-4">
+                        Our Mission & Definition
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed">
+                        At Pathways to Healing, we are an inspirational and warm community dedicated to providing a sanctuary for healing and growth. Our mission is to empower individuals to overcome obstacles and achieve lasting well-being through personalized and compassionate care.
+                    </p>
+                </div>
+                <!-- Members Section (50%) -->
+                <div class="w-full md:w-1/2 flex flex-col items-center text-center">
+                    <div class="relative w-full max-w-md h-64 md:h-80 overflow-hidden rounded-3xl shadow-lg mb-6">
+                        <img src="image/ourcomm.jpg" alt="A diverse group of people" class="w-full h-full object-cover">
+                    </div>
+                    <div class="text-primary font-extrabold mb-4">
+                        <span id="member-count" class="text-5xl md:text-6xl">0</span>
+                        <span class="text-2xl md:text-3xl"> Total Members</span>
+                    </div>
+                    <a href="#register" class="inline-block bg-secondary text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1">
+                        Join Our Community
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curved Divider -->
+        <div class="curved-divider-top"></div>
+
+        <!-- Banners Section -->
+        <section id="groups" class="relative bg-primary py-24 text-white abstract-pattern z-10">
+            <div class="container mx-auto px-6 md:px-12 grid md:grid-cols-3 gap-8">
+                <!-- Support Groups Banner -->
+                <div class="bg-white rounded-3xl p-8 shadow-xl flex flex-col items-center text-center">
+                    <img src="image/support.jpg" alt="Support group session" class="rounded-2xl mb-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-2">Find Your Group</h3>
+                    <p class="text-gray-600 mb-6">
+                        Discover a safe space to connect with others who understand your journey. Our professionally-led groups cover a wide range of topics.
+                    </p>
+                    <a href="#groups" class="inline-block bg-secondary text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1">
+                        Learn More
+                    </a>
+                </div>
+                <!-- Join Banner -->
+                <div id="register" class="bg-white rounded-3xl p-8 shadow-xl flex flex-col items-center text-center">
+                    <img src="image/team.jpg" alt="Join our community" class="rounded-2xl mb-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-2">Become a Member</h3>
+                    <p class="text-gray-600 mb-6">
+                        Join our compassionate community and gain access to exclusive resources, events, and support. Your journey to wellness starts here.
+                    </p>
+                    <a href="#contact" class="inline-block bg-secondary text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1">
+                        Register Now
+                    </a>
+                </div>
+                <!-- Donate Banner -->
+                <div id="donate" class="bg-white rounded-3xl p-8 shadow-xl flex flex-col items-center text-center">
+                    <img src="image/mission.jpg" alt="Support our cause" class="rounded-2xl mb-6 shadow-md">
+                    <h3 class="text-2xl font-bold text-primary mb-2">Support Our Mission</h3>
+                    <p class="text-gray-600 mb-6">
+                        Your donation helps us provide free resources and support to those in need. Every contribution, big or small, makes a difference.
+                    </p>
+                    <a href="#contact" class="inline-block bg-secondary text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1">
+                        Donate Now
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming Events Carousel -->
+        <section id="events" class="relative bg-accent py-24 divider-curve-top">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12">Upcoming Events</h2>
+                <div class="carousel-container relative">
+                    <div id="events-carousel" class="carousel-inner">
+                        <!-- Carousel Item 1 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/482e93/ffffff?text=Workshop+Image" alt="Workshop event" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">Mindfulness Workshop</h4>
+                                    <p class="text-sm text-gray-500 mb-4">Date: October 25, 2024</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Click for more info</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Carousel Item 2 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/02b4be/ffffff?text=Webinar+Image" alt="Webinar event" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">Coping with Anxiety Webinar</h4>
+                                    <p class="text-sm text-gray-500 mb-4">Date: November 10, 2024</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Click for more info</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Carousel Item 3 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/482e93/ffffff?text=Support+Group" alt="Support group event" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">New Support Group Launch</h4>
+                                    <p class="text-sm text-gray-500 mb-4">Date: November 25, 2024</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Click for more info</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Add more items as needed -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Blog Carousel -->
+        <section id="blog" class="relative bg-primary py-24 abstract-pattern text-white">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">News Blog</h2>
+                <div class="carousel-container relative">
+                    <div id="blog-carousel" class="carousel-inner">
+                        <!-- Blog Item 1 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/02b4be/ffffff?text=Blog+Post+1" alt="Mental health blog post" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">The Importance of Self-Care</h4>
+                                    <p class="text-sm text-gray-500 mb-2">October 20, 2024</p>
+                                    <p class="text-gray-600 mb-4 line-clamp-3">A small description of the blog post content. This is a snippet that gives the reader an idea of what they will read...</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Read more</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Blog Item 2 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/482e93/ffffff?text=Blog+Post+2" alt="Anxiety blog post" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">Navigating Social Anxiety</h4>
+                                    <p class="text-sm text-gray-500 mb-2">October 15, 2024</p>
+                                    <p class="text-gray-600 mb-4 line-clamp-3">A small description of the blog post content. This is a snippet that gives the reader an idea of what they will read...</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Read more</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Blog Item 3 -->
+                        <div class="carousel-item flex-shrink-0 w-full md:w-1/3 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg overflow-hidden transform transition-all duration-300 hover:scale-105">
+                                <img src="https://placehold.co/600x400/02b4be/ffffff?text=Blog+Post+3" alt="Coping mechanisms blog post" class="w-full h-48 object-cover">
+                                <div class="p-6">
+                                    <h4 class="text-xl font-semibold text-primary mb-2">5 Ways to Cope with Stress</h4>
+                                    <p class="text-sm text-gray-500 mb-2">October 12, 2024</p>
+                                    <p class="text-gray-600 mb-4 line-clamp-3">A small description of the blog post content. This is a snippet that gives the reader an idea of what they will read...</p>
+                                    <a href="#" class="text-secondary hover:underline font-semibold">Read more</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Carousel -->
+        <section id="gallery" class="relative bg-accent py-24 divider-curve-top">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12">Gallery</h2>
+                <div class="carousel-container relative">
+                    <div id="gallery-carousel" class="carousel-inner">
+                        <img src="image/g.jpg" alt="Gallery image 1" class="carousel-item flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-4 rounded-3xl shadow-lg">
+                        <img src="image/g1.jpg" alt="Gallery image 2" class="carousel-item flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-4 rounded-3xl shadow-lg">
+                        <img src="image/g2.jpg" alt="Gallery image 3" class="carousel-item flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-4 rounded-3xl shadow-lg">
+                        <img src="image/g3.jpg" alt="Gallery image 4" class="carousel-item flex-shrink-0 w-full md:w-1/2 lg:w-1/3 p-4 rounded-3xl shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Endorsements Section -->
+        <section id="endorsements" class="relative bg-primary py-24 abstract-pattern text-white">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-12">Endorsed By</h2>
+                <div class="flex flex-wrap items-center justify-center gap-12">
+                    <img src="image/end (1).jpg" alt="Endorsement logo" class="h-20 w-auto opacity-75 hover:opacity-100 transition-opacity">
+                    <img src="image/end (2).jpg" alt="Endorsement logo" class="h-20 w-auto opacity-75 hover:opacity-100 transition-opacity">
+                    <img src="image/end (3).jpg" alt="Endorsement logo" class="h-20 w-auto opacity-75 hover:opacity-100 transition-opacity">
+                    <img src="image/end (4).jpg" alt="Endorsement logo" class="h-20 w-auto opacity-75 hover:opacity-100 transition-opacity">
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Carousel -->
+        <section id="testimonials" class="relative bg-accent py-24 divider-curve-top">
+            <div class="container mx-auto px-6 md:px-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-primary mb-12">Client Testimonials</h2>
+                <div class="carousel-container relative">
+                    <div id="testimonials-carousel" class="carousel-inner md:w-2/3 mx-auto">
+                        <div class="carousel-item flex-shrink-0 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg p-8">
+                                <p class="text-lg italic text-gray-700 mb-4">
+                                    "Pathways provided me with the tools and support I needed to overcome my struggles. I feel so much more confident and at peace now."
+                                </p>
+                                <p class="font-semibold text-primary">- Jane D.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item flex-shrink-0 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg p-8">
+                                <p class="text-lg italic text-gray-700 mb-4">
+                                    "The group sessions were life-changing. It was incredible to connect with others who understood what I was going through. I highly recommend it."
+                                </p>
+                                <p class="font-semibold text-primary">- Alex M.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item flex-shrink-0 p-4">
+                            <div class="bg-white rounded-3xl shadow-lg p-8">
+                                <p class="text-lg italic text-gray-700 mb-4">
+                                    "I was skeptical at first, but the compassionate team at Pathways truly made a difference in my life. I'm so grateful for their guidance."
+                                </p>
+                                <p class="font-semibold text-primary">- Sam T.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Section -->
+        <section id="contact" class="relative bg-primary py-24 divider-curve-top text-white">
+            <div class="container mx-auto px-6 md:px-12 relative z-10">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Contact Us</h2>
+                    <p class="text-lg text-gray-200">
+                        Ready to take the first step? Fill out the form below to connect with our team.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <!-- Organization Info -->
+                    <div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Get in Touch</h3>
+                        <p class="text-lg text-gray-200 mb-4">We're here to listen and help. Reach out to us through the form or using the information below.</p>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.618 5.618A8.001 8.001 0 0118.949 12a7.973 7.973 0 01-1.331 6.382M12 21a9 9 0 100-18 9 9 0 000 18z" />
+                                </svg>
+                                <span class="text-gray-200">123 Wellness Ave, Suite 100, Anytown, CA 12345</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 5 9-5" />
+                                </svg>
+                                <span class="text-gray-200">info@pathways.org</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 5 9-5" />
+                                </svg>
+                                <span class="text-gray-200">(123) 456-7890</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Contact Form -->
+                    <form class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl space-y-6">
+                        <div>
+                            <label for="contact-name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                            <input type="text" id="contact-name" name="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input type="email" id="contact-email" name="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label for="contact-comments" class="block text-sm font-medium text-gray-700 mb-1">Comments</label>
+                            <textarea id="contact-comments" name="comments" rows="4" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent transition-all"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="w-full inline-block bg-secondary text-white font-semibold py-3 px-12 rounded-full shadow-lg hover:bg-opacity-90 transition-all duration-300 transform hover:-translate-y-1">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-accent py-12 text-gray-600 border-t border-gray-200">
+        <div class="container mx-auto px-6 md:px-12 text-center">
+            <div class="mb-6">
+                <div class="flex items-center justify-center space-x-2 text-primary">
+                    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-secondary" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM12 20c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        <path d="M12 16.5c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                        <path d="M16 12l-1.42-1.42"/>
+                        <path d="M8 12l1.42 1.42"/>
+                        <path d="M12 8l1.42 1.42"/>
+                        <path d="M12 16l-1.42-1.42"/>
+                        <path d="M16 12l-1.42 1.42"/>
+                    </svg> -->
+                    <!-- <span class="text-2xl font-bold">Pathways</span> -->
+                    <a href="index.html"><img style="width:60px; height: 60px;" src="image/logo.jpg" alt="Awesome Logo" title=""></a>
+                </div>
+                <p class="mt-4 max-w-xl mx-auto text-sm">
+                    Our mission is to empower individuals by providing accessible, compassionate, and professional mental health support.
+                </p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center md:space-x-8 mb-4">
+                <div class="mb-4 md:mb-0">
+                    <h5 class="font-semibold text-primary mb-2">Contact Information</h5>
+                    <p class="text-sm">info@pathways.org</p>
+                    <p class="text-sm">(123) 456-7890</p>
+                </div>
+                <div>
+                    <h5 class="font-semibold text-primary mb-2">Subscribe to Our Newsletter</h5>
+                    <form class="flex justify-center space-x-2 mt-2">
+                        <input type="email" placeholder="Enter your email" class="px-4 py-2 rounded-full text-gray-800 text-sm focus:outline-none">
+                        <button type="submit" class="bg-secondary text-white py-2 px-4 rounded-full text-sm hover:bg-opacity-90 transition-all duration-300">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="flex justify-center space-x-4 mb-4">
+                <a href="#" class="text-gray-600 hover:text-secondary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.77 1.624 4.908 4.908.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.252-1.624 4.77-4.908 4.908-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.77-1.624-4.908-4.908-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.252 1.624-4.77 4.908-4.908 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.955 0-4.464.014-6.021.082-4.148.192-6.06 2.302-6.25 6.25-.068 1.557-.082 2.066-.082 6.021s.014 4.464.082 6.021c.19 4.148 2.302 6.06 6.25 6.25 1.557.068 2.066.082 6.021.082s4.464-.014 6.021-.082c4.148-.19 6.06-2.302 6.25-6.25.068-1.557.082-2.066.082-6.021s-.014-4.464-.082-6.021c-.19-4.148-2.302-6.06-6.25-6.25-1.557-.068-2.066-.082-6.021-.082zm0 5.838c-3.414 0-6.162 2.748-6.162 6.162s2.748 6.162 6.162 6.162 6.162-2.748 6.162-6.162-2.748-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zM18.061 4.739c-.94 0-1.701.761-1.701 1.701s.761 1.701 1.701 1.701 1.701-.761 1.701-1.701-.761-1.701-1.701-1.701z"/></svg></a>
+                <a href="#" class="text-gray-600 hover:text-secondary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.254 6.035c-.771.343-1.603.575-2.483.679.888-.532 1.57-1.378 1.889-2.383-.831.493-1.751.85-2.733 1.045-.788-.84-1.916-1.369-3.178-1.369-2.348 0-4.254 1.906-4.254 4.254 0 .333.037.656.11.968-3.535-.178-6.66-1.868-8.756-4.425-.366.629-.578 1.36-.578 2.146 0 1.474.75 2.775 1.892 3.535-.69-.022-1.334-.212-1.898-.524v.053c0 2.06 1.465 3.778 3.407 4.167-.357.098-.732.149-1.12.149-.274 0-.54-.027-.798-.076.54 1.688 2.108 2.915 3.966 2.956-1.455 1.141-3.292 1.823-5.292 1.823-.344 0-.682-.02-1.015-.059 1.884 1.209 4.12 1.915 6.518 1.915 7.824 0 12.083-6.488 12.083-12.083 0-.184-.004-.367-.012-.549.832-.601 1.554-1.353 2.126-2.203z"/></svg></a>
+                <a href="#" class="text-gray-600 hover:text-secondary transition-colors"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.765s.784-1.765 1.75-1.765 1.75.79 1.75 1.765-.783 1.765-1.75 1.765zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.585 7-2.761 7 2.356v6.879z"/></svg></a>
+            </div>
+            
+            <p class="text-xs text-center">Pathways &copy; 2025. All rights reserved By G.Roy .</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Count-up animation
+        const countUpElement = document.getElementById('member-count');
+        const endCount = 1250; // The target number
+        let currentCount = 0;
+        let isCounting = false;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isCounting) {
+                    isCounting = true;
+                    const interval = setInterval(() => {
+                        currentCount += 25; // Increment value
+                        if (currentCount > endCount) {
+                            currentCount = endCount;
+                            clearInterval(interval);
+                        }
+                        countUpElement.textContent = currentCount;
+                    }, 10); // Adjust interval for speed
+                }
+            });
+        }, { threshold: 0.5 }); // Trigger when 50% of the element is visible
+
+        observer.observe(countUpElement);
+
+        // Simple carousel logic
+        function setupCarousel(containerId) {
+            const container = document.getElementById(containerId);
+            const items = container.querySelectorAll('.carousel-item');
+            const totalItems = items.length;
+            let currentIndex = 0;
+
+            function updateCarousel() {
+                const itemWidth = items[0].offsetWidth;
+                container.style.transform = `translateX(-${currentIndex * itemWidth}px)`;
+            }
+
+            // Simple auto-advance for demonstration
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalItems;
+                updateCarousel();
+            }, 5000); // Change item every 5 seconds
+        }
+
+        // Initialize carousels after the page has loaded
+        window.onload = function() {
+            setupCarousel('events-carousel');
+            setupCarousel('blog-carousel');
+            setupCarousel('gallery-carousel');
+            setupCarousel('testimonials-carousel');
+        };
+    </script>
+</body>
+</html>
